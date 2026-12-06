@@ -1,0 +1,135 @@
+.recipe-planner {
+  --rp-ink: #193e2c;
+  --rp-muted: #58675d;
+  --rp-line: #d9ddd0;
+  --rp-cream: #fffef9;
+  width: min(1160px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 30px 0 76px;
+  color: var(--rp-ink);
+  font-family: var(--sans, inherit);
+}
+.recipe-planner button { cursor: pointer; font: inherit; }
+.recipe-planner button:disabled { cursor: default; }
+.recipe-planner :is(input, textarea) { font: inherit; color: inherit; }
+.recipe-planner input[type="checkbox"] { width: 17px; height: 17px; accent-color: #234a30; flex: none; }
+.recipe-planner :focus-visible { outline: 3px solid #467a35; outline-offset: 3px; }
+.rp-back, .rp-after-add button {
+  display: inline-flex; gap: 8px; align-items: center; color: var(--rp-ink);
+  background: none; border: 0; padding: 8px 0; font-weight: 650 !important; font-size: .9rem !important;
+}
+.rp-back:hover, .rp-after-add button:hover { text-decoration: underline; }
+.rp-header { margin: 25px 0 34px; }
+.recipe-planner h1, .recipe-planner h2 {
+  font-family: var(--serif, Georgia, serif); font-weight: 500; line-height: 1.08; margin: 0;
+}
+.rp-header h1 { font-size: clamp(3rem, 6vw, 4.8rem); letter-spacing: -.055em; }
+.rp-header p, .rp-samples > p, .rp-review-intro { color: var(--rp-muted); line-height: 1.6; margin: 12px 0 0; }
+.rp-header p { max-width: 650px; font-size: 1.03rem; }
+.rp-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(295px, 1fr); gap: 24px; align-items: start; }
+.rp-form, .rp-samples, .rp-review { padding: clamp(23px, 3vw, 40px); border-radius: 20px; border: 1px solid var(--rp-line); }
+.rp-form, .rp-review { background: var(--rp-cream); }
+.rp-form { display: grid; gap: 22px; }
+.rp-form h2, .rp-samples h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.045em; }
+.rp-field { display: grid; align-content: start; gap: 7px; min-width: 0; }
+.rp-field > label, .rp-field-label { font-size: .93rem; font-weight: 670; }
+.rp-field label > span { color: var(--rp-muted); font-size: .85rem; font-weight: 400; }
+.rp-field > input, .rp-field textarea, .rp-stepper, .rp-vegetarian {
+  width: 100%; border: 1px solid #bdc6b7; border-radius: 9px; background: #fffefc;
+}
+.rp-field > input, .rp-field textarea { padding: 12px 14px; line-height: 1.5; }
+.rp-field textarea { resize: vertical; min-height: 76px; }
+.rp-field input::placeholder, .rp-field textarea::placeholder { color: #6a746e; }
+.rp-field small, .rp-review-bottom small { color: var(--rp-muted); font-size: .8rem; }
+.rp-preferences { display: flex; gap: 26px; flex-wrap: wrap; }
+.rp-stepper, .rp-vegetarian { display: flex; min-height: 44px; align-items: center; }
+.rp-stepper { width: max-content; }
+.rp-stepper button { display: grid; place-items: center; width: 36px; min-height: 42px; border: none; background: transparent; color: var(--rp-ink); }
+.rp-stepper button:disabled { color: #a4ada5; }
+.rp-stepper input { width: 36px; height: 35px; border: 0; text-align: center; background: transparent; appearance: textfield; }
+.rp-stepper input::-webkit-inner-spin-button, .rp-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.rp-field .rp-vegetarian { cursor: pointer; gap: 7px; font-weight: 550; padding: 0 11px; }
+.rp-vegetarian:has(input:checked) { background: #f2f6e8; border-color: #9cae85; }
+.rp-config, .rp-error, .rp-tip {
+  display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; margin: 0;
+  font-size: .875rem; padding: 13px 15px; border-radius: 9px;
+}
+.rp-config { background: #f5f0df; color: #514b32; }
+.rp-config > svg, .rp-error > svg, .rp-tip > svg { flex: none; margin-top: 2px; }
+.rp-config strong { display: block; font-weight: 700; }
+.rp-error { background: #fbede7; color: #863e27; }
+.recipe-planner .rp-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0;
+  border-radius: 9px; min-height: 46px; padding: 10px 20px; line-height: 1.4; font-weight: 650;
+  font-size: .93rem; color: #fffef5; background: #214833;
+}
+.rp-primary:hover:enabled { background: #153625; }
+.rp-primary:disabled { background: #e5e9e0; color: #58665a; }
+.rp-generate { justify-self: start; }
+.rp-spin { animation: rp-turn 1.2s linear infinite; }
+@keyframes rp-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rp-spin { animation: none; } }
+.rp-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rp-samples { background: #f0f3e4; border-color: #d8dfca; }
+.rp-samples > svg { margin: 0 0 15px; }
+.rp-samples > p { font-size: .94rem; }
+.rp-sample-list { display: grid; margin-top: 22px; gap: 8px; }
+.rp-sample-list button {
+  width: 100%; text-align: left; border: 1px solid #d6ddc7; border-radius: 12px;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #fffef8; color: var(--rp-ink);
+  line-height: 1.3; font-size: .95rem; font-weight: 650;
+}
+.rp-sample-list button:hover:enabled { background: white; border-color: #859a71; }
+.rp-sample-list button:disabled { opacity: .65; }
+.rp-sample-list button > svg { flex: none; margin-left: auto; }
+.rp-sample-symbol { display: grid; place-items: center; border-radius: 10px; width: 40px; height: 40px; flex: none; }
+.rp-symbol-0 { background: #f5e5d4; color: #854d2c; }
+.rp-symbol-1 { background: #e6ecd5; color: #52683b; }
+.rp-symbol-2 { background: #f6edcc; color: #735c25; }
+.rp-review { margin-top: 25px; }
+.rp-result-top { display: flex; align-items: center; gap: 13px; color: var(--rp-muted); font-size: .85rem; }
+.rp-source { display: inline-flex; align-items: center; gap: 6px; background: #edf2df; color: #34553a; padding: 5px 10px; border-radius: 99px; font-weight: 650; }
+.rp-review h2 { font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.045em; margin: 15px 0 0; scroll-margin-top: 110px; overflow-wrap: anywhere; }
+.rp-section-title, .rp-notes h3 { margin: 0; font-size: 1.05rem; }
+.rp-section-title { margin-top: 28px; }
+.rp-matches, .rp-notes ul { list-style: none; padding: 0; margin: 10px 0 0; }
+.rp-matches { border-top: 1px solid var(--rp-line); }
+.rp-matches li { border-bottom: 1px solid var(--rp-line); }
+.rp-match { display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 14px; padding: 14px 0; cursor: pointer; }
+.rp-match:has(input:disabled) { cursor: default; }
+.rp-match-text, .rp-pack { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.rp-match-text > span, .rp-pack > span, .rp-notes li > span:last-child { color: var(--rp-muted); font-size: .85rem; }
+.rp-match-text > strong { font-weight: 650; }
+.rp-pack { text-align: right; }
+.rp-match-text .rp-stock-note { color: #924c20; }
+.rp-no-matches { color: var(--rp-muted); margin: 10px 0; }
+.rp-extra { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px),1fr)); gap: 20px; }
+.rp-notes { margin-top: 22px; }
+.rp-notes li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rp-line); padding: 7px 0; font-size: .9rem; overflow-wrap: anywhere; }
+.rp-notes li > span:last-child { text-align: right; }
+.rp-tip { background: #f3f3e7; margin-top: 24px; }
+.rp-tip p { margin: 0; }
+.rp-tip strong { margin-right: 5px; }
+.rp-review-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 24px; gap: 14px; }
+.rp-review-bottom > div { display: grid; gap: 2px; }
+.rp-review-bottom > div > span { font-size: .91rem; font-weight: 600; }
+.rp-review-bottom > div > strong { font-size: 1.65rem; letter-spacing: -.045em; }
+.rp-after-add { display: flex; flex-wrap: wrap; gap: 6px 15px; align-items: center; margin-top: 12px; color: var(--rp-muted); font-size: .9rem; }
+@media (max-width: 800px) {
+  .recipe-planner { width: calc(100% - 40px); }
+  .rp-columns { grid-template-columns: 1fr; gap: 16px; }
+  .rp-samples { padding: 23px; }
+  .rp-samples > svg { display: none; }
+  .rp-sample-list { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}
+@media (max-width: 520px) {
+  .recipe-planner { width: calc(100% - 30px); padding: 17px 0 48px; }
+  .rp-header { margin: 17px 0 23px; }
+  .rp-form, .rp-samples, .rp-review { padding: 20px 16px; border-radius: 15px; }
+  .rp-preferences { gap: 13px; }
+  .rp-match { gap: 9px; }
+  .rp-match-text > span, .rp-pack > span { font-size: .78rem; }
+  .rp-pack { max-width: 88px; }
+  .rp-review-bottom { align-items: stretch; flex-direction: column; }
+  .rp-generate { justify-self: stretch; }
+}
