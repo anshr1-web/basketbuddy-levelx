@@ -78,6 +78,8 @@ A fresh Chrome session opened [the public store](https://basketbuddy-levelx.verc
 
 ## Publish to GitHub and deploy to Vercel
 
+The submission's Vercel project is linked to `anshr1-web/basketbuddy-levelx`. Pushes to `main` deploy the repository root to [the production store](https://basketbuddy-levelx.vercel.app/).
+
 1. Review `git status --short`. Include the source, local assets, lockfile, README, observation notes and blank `.env.example` in your initial commit, then push to your GitHub repository. To check the exclusion locally, run `git check-ignore .env.local`.
 2. In Vercel, choose **Add New → Project** and import the repository. Use the repository root and the **Next.js** framework preset. The submission project runs on Node.js 26.x with Vercel's default build and output settings.
 3. Under **Environment Variables**, add `GEMINI_API_KEY` as a **Production** secret. The submission uses the same default model as the local checks, with `GEMINI_MODEL` unset. Deploy, or redeploy after changing variables.
