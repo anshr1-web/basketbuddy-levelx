@@ -4,6 +4,8 @@
 
 Ansh Raj, Alliance University · LevelX workshop project
 
+[Open the live BasketBuddy store](https://basketbuddy-levelx.vercel.app/) · [Public GitHub repository](https://github.com/anshr1-web/basketbuddy-levelx)
+
 BasketBuddy turns a dish into a grocery list you can edit before shopping. For example, the four-serving paneer butter masala sample calls for 400 g of paneer. The store sells 200 g packs at ₹95 each, so selecting just the paneer adds two packs for ₹190.
 
 ## Run locally
@@ -63,12 +65,23 @@ With a key configured, `npm run verify:ai` also passed all three live checks thr
 
 Chrome checks at desktop and mobile widths covered search, filters, the full 40-item catalogue, empty states, cart persistence, quantity changes, both delivery cases, keyboard dismissal, simulated checkout, pantry exclusions and adding selected sample-recipe packs once.
 
+### Hosted submission checks
+
+A fresh Chrome session opened [the public store](https://basketbuddy-levelx.vercel.app/) without cookies or a Vercel sign-in. Both the production homepage and the public GitHub README were accessible anonymously.
+
+| Production check | Observed result |
+| --- | --- |
+| Search, quantities and basket | Searching for tomatoes and increasing the quantity to two packs produced ₹56 in groceries plus ₹35 delivery. The ₹91 basket survived a refresh. |
+| Simulated checkout and samples | Checkout showed the demo-order confirmation. Opening a dish labelled **Sample recipe** made zero recipe API requests. |
+| Live paneer butter masala for four | HTTP 200 with an AI-generated shopping list. This run suggested two paneer packs and estimated ₹714 for the full list before delivery. Selecting only paneer added exactly two packs, and repeat-add was disabled. |
+| Live non-food request | “Repair a bicycle tyre” returned HTTP 422 with `UNCLEAR_DISH` and the planner asked for a specific dish. |
+
 ## Publish to GitHub and deploy to Vercel
 
 1. Review `git status --short`. Include the source, local assets, lockfile, README, observation notes and blank `.env.example` in your initial commit, then push to your GitHub repository. To check the exclusion locally, run `git check-ignore .env.local`.
-2. In Vercel, choose **Add New → Project** and import the repository. Use the repository root, the **Next.js** framework preset, Node.js 24.x and the default build and output settings.
-3. Under **Environment Variables**, add `GEMINI_API_KEY` for the deployment environments that should use live generation. Set `GEMINI_MODEL` only if overriding the default. Deploy, or redeploy after changing variables. Without a key, the deployment serves the demo store and curated samples.
-4. Open the deployed site and try **Plan a recipe**. To verify its live API with the same three cases, run `npm run verify:ai -- https://YOUR-PROJECT.vercel.app`. [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+2. In Vercel, choose **Add New → Project** and import the repository. Use the repository root and the **Next.js** framework preset. The submission project runs on Node.js 26.x with Vercel's default build and output settings.
+3. Under **Environment Variables**, add `GEMINI_API_KEY` as a **Production** secret. The submission uses the same default model as the local checks, with `GEMINI_MODEL` unset. Deploy, or redeploy after changing variables.
+4. Open the deployed site and try **Plan a recipe**. To repeat the three-case live API check on the submission, run `npm run verify:ai -- https://basketbuddy-levelx.vercel.app`. [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
 
 ## Workshop reference and observations
 
